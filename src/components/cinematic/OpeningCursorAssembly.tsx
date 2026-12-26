@@ -147,10 +147,10 @@ export function OpeningCursorAssembly({
             activeJobs.push({
               jobId: `opening::${step.targetId}`,
               cursorId: step.preferredCursorId,
+              targetId: step.targetId,
               step,
               elapsedSec: 0,
               durationSec: getOpeningStepDuration(step, isCompactDevice),
-              soundPlayed: false,
             });
             staggerTimerSec = 0;
           }
