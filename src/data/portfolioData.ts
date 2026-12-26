@@ -75,6 +75,34 @@ export const CANDIDATE_PROFILE = {
   ],
 };
 
+const rawBaseUrl = import.meta.env.BASE_URL ?? '/';
+const normalizedBaseUrl = rawBaseUrl.endsWith('/') ? rawBaseUrl : `${rawBaseUrl}/`;
+
+export const PROFILE_ACTIONS = {
+  linkedin: {
+    url: CANDIDATE_PROFILE.linkedin,
+    label: 'LinkedIn',
+    ariaLabel: 'Open LinkedIn profile',
+  },
+  github: {
+    url: CANDIDATE_PROFILE.github,
+    label: 'GitHub',
+    ariaLabel: 'Open GitHub profile',
+  },
+  resume: {
+    url: `${normalizedBaseUrl}resume/Mohamed_Emaan_Final_HR_Resume.pdf`,
+    filename: 'Mohamed_Emaan_Final_HR_Resume.pdf',
+    label: 'Download CV',
+    ariaLabel: 'Download resume PDF',
+  },
+  phone: {
+    href: `tel:${CANDIDATE_PROFILE.phone.replace(/\s+/g, '')}`,
+    display: '+91 95669 73429',
+    label: 'Call me',
+    ariaLabel: 'Call +91 95669 73429',
+  },
+} as const;
+
 export const SECTION_WAYPOINTS: Record<SectionId, CameraWaypoint> = {
   hero: {
     position: [0, 2.2, 8.8],
