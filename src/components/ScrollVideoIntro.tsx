@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
+import { OpeningCursorAssembly } from './cinematic/OpeningCursorAssembly';
 import './ScrollVideoIntro.css';
 
 export const INTRO_VIDEO_DURATION_SEC = 33.3;
@@ -29,6 +31,14 @@ function selectVideoSrc(): string {
     : DESKTOP_VIDEO_SRC;
 }
 
+function detectCompactDevice(): boolean {
+  if (typeof window === 'undefined') return false;
+  return (
+    window.matchMedia('(max-width: 1023px)').matches ||
+    (window.matchMedia('(pointer: coarse)').matches && window.innerWidth < 1200)
+  );
+}
+
 export function ScrollVideoIntro({
   onReady,
   onExitToPortfolio,
@@ -43,8 +53,10 @@ export function ScrollVideoIntro({
   const readyNotifiedRef = useRef<boolean>(false);
 
   const [videoSrc, setVideoSrc] = useState<string>(() => selectVideoSrc());
+  const [isCompactDevice, setIsCompactDevice] = useState<boolean>(() => detectCompactDevice());
   const [hasError, setHasError] = useState<boolean>(false);
   const [frameReady, setFrameReady] = useState<boolean>(false);
+  const [atStart, setAtStart] = useState<boolean>(true);
   const [nearEnd, setNearEnd] = useState<boolean>(false);
   const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
@@ -64,9 +76,19 @@ export function ScrollVideoIntro({
     const updateSrc = () => {
       const next = mq.matches ? MOBILE_VIDEO_SRC : DESKTOP_VIDEO_SRC;
       setVideoSrc((prev) => (prev === next ? prev : next));
+      setIsCompactDevice(detectCompactDevice());
     };
+    const compactMq = window.matchMedia('(max-width: 1023px)');
+    const updateDevice = () => setIsCompactDevice(detectCompactDevice());
+
     mq.addEventListener('change', updateSrc);
-    return () => mq.removeEventListener('change', updateSrc);
+    compactMq.addEventListener('change', updateDevice);
+    window.addEventListener('resize', updateDevice, { passive: true });
+    return () => {
+      mq.removeEventListener('change', updateSrc);
+      compactMq.removeEventListener('change', updateDevice);
+      window.removeEventListener('resize', updateDevice);
+    };
   }, []);
 
   // Track reduced-motion preference
@@ -147,6 +169,7 @@ export function ScrollVideoIntro({
       const rect = el.getBoundingClientRect();
       const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
       const progress = clamp(-rect.top / scrollable, 0, 1);
+      setAtStart(progress < 0.022);
       setNearEnd(progress >= 0.86 && progress < 0.985);
       const targetTime = clamp(
         progress * INTRO_VIDEO_DURATION_SEC,
@@ -323,6 +346,25 @@ export function ScrollVideoIntro({
             className="pointer-events-none absolute inset-0 h-full w-full object-cover bg-black"
           />
         )}
+
+        {/* Animated starting prompt overlay with 0.75x multi-cursor assembly on initial black screen */}
+        <AnimatePresence>
+          {!hasError && (atStart || reducedMotion) && (
+            <motion.div
+              key={isCompactDevice ? 'intro-prompt-compact' : 'intro-prompt-desktop'}
+              initial={{ opacity: 1 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-none absolute inset-0 z-20"
+            >
+              <OpeningCursorAssembly
+                isCompactDevice={isCompactDevice}
+                reducedMotion={reducedMotion}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Reduced-motion accessible skip trigger without cluttering normal playback */}
         {reducedMotion && !hasError ? (
