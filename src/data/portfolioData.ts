@@ -213,7 +213,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'AI-Powered Sales Forecasting & Intelligence Platform',
     period: 'Individual Project • 2026',
     category: 'AI / ML',
-    liveUrl: 'https://ai-powered-sales-intel-forec.vercel.app/',
+    liveUrl: 'https://ai-powered-sales-intelligence-forec.vercel.app/',
     repoUrl: 'https://github.com/mohamedemaan/AI-Powered-Sales-Intelligence-Forecasting-Platform',
     metrics: [
       { label: 'Records Processed', value: '10,194+' },
