@@ -1,0 +1,47 @@
+.scroll-video-runway {
+  position: relative;
+  width: 100%;
+  background: #000000;
+}
+
+.scroll-video-intro {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000000;
+}
+
+.scroll-video-element {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  background: #000000;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* On portrait viewports (e.g. phones), avoid heavy horizontal cropping of the 16:9 scene */
+@media (max-aspect-ratio: 1 / 1) {
+  .scroll-video-element {
+    object-fit: contain;
+  }
+}
+
+.scroll-video-gradient-bottom {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 7rem;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    #040711 0%,
+    rgba(4, 7, 17, 0.35) 55%,
+    transparent 100%
+  );
+}

@@ -1,0 +1,40 @@
+{
+  "version": "2.0-zero-gravity-overview",
+  "blenderDependency": false,
+  "activeRuntimeSources": {
+    "cleanStaticBase": "assets-work/portfolio reference images and videos/portfolio reference images & video/AI_ML Engineer in a Futuristic Grid.png",
+    "staticReducedMotionPoster": "assets-work/portfolio reference images and videos/portfolio reference images & video/1000467017-ezremove.png",
+    "logoExtractionSheet": "assets-work/portfolio reference images and videos/portfolio reference images & video/Neon 3D Developer Icons Grid.png",
+    "runtimeExtractionMethod": "Vite static asset import + single-pass Canvas2D SDF masking in src/components/sections/Overview/logoExtractor.ts"
+  },
+  "logoIds": [
+    "python",
+    "power",
+    "jupyter",
+    "tensorflow",
+    "vscode",
+    "github"
+  ],
+  "neutralizedLegacyTypeScriptFiles": [
+    "src/components/sections/AnimatedOverview/AnimatedOverview.tsx",
+    "src/components/sections/AnimatedOverview/CharacterLayer.tsx",
+    "src/components/sections/AnimatedOverview/CharacterWaveController.tsx",
+    "src/components/sections/AnimatedOverview/FloatingLogo.tsx",
+    "src/components/sections/AnimatedOverview/LogoAnchorConfig.ts",
+    "src/components/sections/AnimatedOverview/motion.config.ts",
+    "src/components/sections/AnimatedOverview/OverviewFallback.tsx",
+    "src/components/sections/AnimatedOverview/StaticBackground.tsx",
+    "src/components/sections/AnimatedOverview/useOverviewVisibility.ts",
+    "src/components/sections/AnimatedOverview/useReducedMotion.ts"
+  ],
+  "screenshotsCaptured": [
+    "overview-correction/screenshots/desktop-initial.png",
+    "overview-correction/screenshots/desktop-floating.png",
+    "overview-correction/screenshots/mobile.png",
+    "overview-correction/screenshots/reduced-motion.png"
+  ],
+  "blockedDiskOperations": [
+    "Physical deletion of legacy binary directories (animated-overview/, public/media/animated-overview/) blocked because run_command failed with powershell not found in PATH",
+    "CLI execution of scripts/prepare_overview_assets.mjs to emit standalone WebP files in public/media/overview/ blocked for the same shell reason (runtime uses Vite-imported PNGs + SDF Canvas extraction with zero 404s)"
+  ]
+}

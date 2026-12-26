@@ -1,0 +1,74 @@
+{
+  "sceneId": "scene-01-universe",
+  "title": "Scene 01 — The Universe",
+  "masterSeed": 20260101,
+  "introDurationSeconds": 5.2,
+  "sourceRoot": "src/scenes/universe",
+  "galaxy": {
+    "outerRadius": 12.8,
+    "coreRadius": 2.3,
+    "armCount": 4,
+    "twistFactor": 2.75,
+    "tiltX": 0.28,
+    "tiltZ": -0.19,
+    "barLength": 2.4,
+    "verticalThicknessCore": 1.15,
+    "verticalThicknessDisk": 0.28
+  },
+  "solarSystemHandoffAnchorLocal": [5.8, 0.22, 4.9],
+  "palette": {
+    "deepVoid": "#010207",
+    "coreHot": "#FFF7E8",
+    "coreAmber": "#F5CFA0",
+    "armBlue": "#6BAEFF",
+    "armCyan": "#38BDF8",
+    "armIndigo": "#6366F1",
+    "armViolet": "#8B5CF6",
+    "armPurple": "#A855F7",
+    "dustBlue": "#1E40AF",
+    "dustViolet": "#5B21B6",
+    "emissionMagenta": "#C084FC",
+    "emissionCyan": "#5EEAD4"
+  },
+  "qualityPresets": {
+    "high": {
+      "label": "Cinematic",
+      "dpr": [1, 1.65],
+      "starsTotal": 3580,
+      "galaxyStars": 12000,
+      "coreStars": 2600,
+      "dustParticles": 2800,
+      "emissionKnots": 650,
+      "nebulaLayers": 5,
+      "nebulaOctaves": 3,
+      "distantGalaxies": 3,
+      "estimatedDrawCalls": 14
+    },
+    "balanced": {
+      "label": "Balanced",
+      "dpr": [1, 1.35],
+      "starsTotal": 2300,
+      "galaxyStars": 7400,
+      "coreStars": 1600,
+      "dustParticles": 1650,
+      "emissionKnots": 380,
+      "nebulaLayers": 4,
+      "nebulaOctaves": 3,
+      "distantGalaxies": 2,
+      "estimatedDrawCalls": 12
+    },
+    "lite": {
+      "label": "Performance",
+      "dpr": [1, 1.0],
+      "starsTotal": 1270,
+      "galaxyStars": 3800,
+      "coreStars": 900,
+      "dustParticles": 820,
+      "emissionKnots": 180,
+      "nebulaLayers": 2,
+      "nebulaOctaves": 2,
+      "distantGalaxies": 2,
+      "estimatedDrawCalls": 9
+    }
+  }
+}

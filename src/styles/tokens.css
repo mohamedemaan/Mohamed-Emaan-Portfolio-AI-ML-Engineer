@@ -1,0 +1,120 @@
+/* ==========================================================================
+   DESIGN SYSTEM TOKENS — MOHAMED EMAAN CINEMATIC PORTFOLIO
+   Derived directly from the 33.3s Space-to-Thanjavur-to-IDE video Visual DNA.
+   Three-Layer Architecture: Primitive -> Semantic -> Component
+   ========================================================================== */
+
+:root {
+  /* 1. PRIMITIVE COLOR TOKENS (Video Visual DNA) */
+  --palette-obsidian-950: #040711;
+  --palette-navy-900: #070b17;
+  --palette-navy-850: #090e1c;
+  --palette-navy-800: #0b1122;
+  --palette-slate-50: #f8fafc;
+  --palette-slate-200: #e2e8f0;
+  --palette-slate-300: #cbd5e1;
+  --palette-slate-400: #94a3b8;
+  --palette-slate-500: #64748b;
+  --palette-slate-700: #334155;
+  --palette-slate-800: #1e293b;
+
+  --palette-cyan-400: #38bdf8;
+  --palette-cyan-200: #bae6fd;
+  --palette-violet-400: #a78bfa;
+  --palette-purple-400: #c084fc;
+  --palette-indigo-400: #818cf8;
+  --palette-sky-400: #60a5fa;
+  --palette-emerald-400: #34d399;
+  --palette-mint-300: #5eead4;
+  --palette-amber-400: #fbbf24;
+  --palette-amber-300: #fdba74;
+  --palette-coral-400: #fb7185;
+  --palette-rose-400: #f472b6;
+
+  /* 2. SEMANTIC COLOR TOKENS */
+  --color-bg-primary: var(--palette-obsidian-950);
+  --color-bg-secondary: var(--palette-navy-900);
+  --color-bg-elevated: var(--palette-navy-800);
+  --color-surface: rgba(11, 17, 34, 0.74);
+
+  --color-text-primary: var(--palette-slate-50);
+  --color-text-secondary: var(--palette-slate-300);
+  --color-text-muted: var(--palette-slate-400);
+
+  --color-accent-primary: var(--palette-cyan-400);
+  --color-accent-secondary: var(--palette-violet-400);
+  --color-accent-warm: var(--palette-amber-400);
+  --color-accent-signal: var(--palette-emerald-400);
+
+  --color-border: rgba(56, 189, 248, 0.16);
+  --color-border-subtle: rgba(148, 163, 184, 0.14);
+  --color-focus: var(--palette-cyan-400);
+  --color-success: var(--palette-emerald-400);
+
+  /* 3. TEN-CURSOR CHOREOGRAPHY PALETTE (Harmonized with Video Palette) */
+  --color-cursor-01: #38bdf8; /* Cosmic Cyan — Primary Headings */
+  --color-cursor-02: #a78bfa; /* Electric Violet — Subheadings */
+  --color-cursor-03: #fbbf24; /* Starlight Gold — Accent & Telemetry */
+  --color-cursor-04: #34d399; /* Aurora Emerald — Images & Portraits */
+  --color-cursor-05: #fb7185; /* Nebula Coral — Buttons & CTAs */
+  --color-cursor-06: #60a5fa; /* Atmospheric Sky — Body Copy */
+  --color-cursor-07: #f472b6; /* Rose Quartz — Badges & Nodes */
+  --color-cursor-08: #818cf8; /* Deep Indigo — Cards & Containers */
+  --color-cursor-09: #5eead4; /* Orbital Mint — Borders & Timeline */
+  --color-cursor-10: #fdba74; /* Solar Amber — Alignment & Confirm */
+
+  /* 4. FLUID TYPOGRAPHY TOKENS */
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --font-display-xl: clamp(2.5rem, 5.4vw, 4.5rem);
+  --font-display-lg: clamp(2.1rem, 4.2vw, 3.6rem);
+  --font-heading-lg: clamp(1.75rem, 3.2vw, 2.5rem);
+  --font-heading-md: clamp(1.25rem, 2vw, 1.75rem);
+  --font-body: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  --font-caption: 0.75rem;
+
+  /* 5. SPACING SCALE (4px base rhythm) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* 6. RADII & Z-INDEX LAYERS */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+
+  --z-backdrop: -10;
+  --z-content: 10;
+  --z-cursor-layer: 45;
+  --z-navbar: 50;
+  --z-progress: 60;
+  --z-modal: 80;
+
+  /* 7. MOTION TOKENS */
+  --motion-duration-fast: 180ms;
+  --motion-duration-base: 380ms;
+  --motion-duration-slow: 620ms;
+  --motion-duration-cinematic: 920ms;
+
+  --motion-stagger-character: 18ms;
+  --motion-stagger-word: 24ms;
+  --motion-stagger-element: 65ms;
+
+  --motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --motion-ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
